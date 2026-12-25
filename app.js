@@ -1,5 +1,5 @@
 (() => {
-  const LIVE_API = "https://monitor-api.shoottshoot.com/status.json";
+  const LIVE_API = "https://honarrangi.shoottshoot.com/monitor-api/status.json";
   const FALLBACK_JSON = "./data/status.json";
   const REFRESH_SECONDS = 60;
 
