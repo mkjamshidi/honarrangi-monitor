@@ -1,0 +1,65 @@
+name: External Outage Check (Backup)
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check monitor-api.shoottshoot.com heartbeat
+        id: check
+        shell: bash
+        env:
+          API_URL: https://monitor-api.shoottshoot.com/status.json
+        run: |
+          RESP=$(curl -sf --max-time 15 "$API_URL" || echo '{}')
+          echo "$RESP" | python3 -c '
+          import sys, json, os
+          d = json.load(sys.stdin)
+          st = d.get("external_state", "unreachable")
+          age = d.get("heartbeat_age_sec")
+          print(f"external_state={st} heartbeat_age_sec={age}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"state={st}\n")
+              f.write(f"age={age}\n")
+          '
+
+      - name: Send optional backup SMTP alert if configured
+        if: steps.check.outputs.state == 'outage' || steps.check.outputs.state == 'unreachable'
+        shell: bash
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+          STATE: ${{ steps.check.outputs.state }}
+          AGE: ${{ steps.check.outputs.age }}
+        run: |
+          if [ -z "$SMTP_HOST" ] || [ -z "$SMTP_USER" ] || [ -z "$SMTP_PASS" ]; then
+            echo "Backup SMTP secrets not configured; primary alerts are handled by Cloudflare Worker Cron."
+            exit 0
+          fi
+          python3 - <<'PY'
+          import os, smtplib
+          from email.message import EmailMessage
+          to = os.environ.get("ALERT_TO", "").strip()
+          if not to:
+              print("ALERT_TO secret not configured; skipping backup email.")
+              raise SystemExit(0)
+          msg = EmailMessage()
+          msg["Subject"] = f"[ALERT] Honar Rangi Network {os.environ['STATE']}"
+          msg["From"] = os.environ["SMTP_USER"]
+          msg["To"] = to
+          msg.set_content(
+              f"External GitHub Actions check detected state={os.environ['STATE']}, "
+              f"heartbeat_age_sec={os.environ['AGE']}.\nDashboard: https://monitor.shoottshoot.com"
+          )
+          with smtplib.SMTP_SSL(os.environ["SMTP_HOST"], int(os.environ.get("SMTP_PORT") or "465")) as s:
+              s.login(os.environ["SMTP_USER"], os.environ["SMTP_PASS"])
+              s.send_message(msg)
+          print("Backup email sent.")
+          PY

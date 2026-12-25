@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "network_name": "شبکه هنر رنگی (HR2)",
+  "external_state": "online",
+  "wan_ok": true,
+  "last_heartbeat": "2026-12-25T14:22:50.000Z",
+  "heartbeat_age_sec": 0,
+  "router": {
+    "board": "MikroTik hAP ax³",
+    "version": "7.23.7 (long-term)",
+    "uptime": "1h+",
+    "cpu_load": 1,
+    "free_mem_mb": 642,
+    "total_mem_mb": 1024
+  },
+  "wan_checks": [
+    { "name": "گیت‌وی مودم بالادست", "target": "172.16.20.1 (ether1)", "ok": true, "latency_ms": 0.75 },
+    { "name": "اینترنت و DNS Cloudflare", "target": "1.1.1.1", "ok": true, "latency_ms": 18.5 },
+    { "name": "اینترنت و DNS Google", "target": "8.8.8.8", "ok": true, "latency_ms": 60.0 },
+    { "name": "تست دامنه داخلی (digikala.com)", "target": "DNS Resolution + ICMP", "ok": true, "latency_ms": 4.4 },
+    { "name": "تست دامنه خارجی (google.com)", "target": "DNS Resolution + ICMP", "ok": true, "latency_ms": 77.2 }
+  ],
+  "incidents": [],
+  "categories": [
+    {
+      "id": "wan",
+      "title": "اینترنت و بالادست",
+      "description": "مودم بالادست و مسیرهای اینترنت و DNS",
+      "icon": "globe",
+      "color": "emerald",
+      "items": [
+        { "name": "مودم/روتر بالادست (Huawei ONT)", "vendor": "Huawei Technologies", "role": "گیت‌وی WAN", "ip": "172.16.20.1", "mac": "D8:49:0B:**:14:2F", "port": "ether1", "status": "online", "latency_ms": 0.75, "note": "منشأ اولیه DNSهای نادرست — نیازمند بررسی پنل و امنیت" },
+        { "name": "Cloudflare DNS", "vendor": "Cloudflare", "role": "DNS اصلی", "ip": "1.1.1.1", "mac": "—", "port": "ether1 (WAN)", "status": "online", "latency_ms": 18.5 },
+        { "name": "Google DNS", "vendor": "Google", "role": "DNS پشتیبان", "ip": "8.8.8.8", "mac": "—", "port": "ether1 (WAN)", "status": "online", "latency_ms": 60.0 }
+      ]
+    },
+    {
+      "id": "router",
+      "title": "روتر اصلی شبکه",
+      "description": "مرکز مسیریابی، DHCP، DNS و وای‌فای HR2",
+      "icon": "router",
+      "color": "cyan",
+      "items": [
+        { "name": "MikroTik hAP ax³ (HR2)", "vendor": "MikroTik", "role": "Core Router / AP", "ip": "192.168.100.1", "mac": "38:32:7A:**:BB:B1", "port": "bridgeLocal", "status": "online", "latency_ms": 1.0, "note": "RouterOS 7.23.7 (long-term) • DNS اصلاح‌شده به 1.1.1.1 / 8.8.8.8" }
+      ]
+    },
+    {
+      "id": "switches",
+      "title": "سوئیچ‌ها و تجهیزات هسته",
+      "description": "سوئیچ‌های مدیریتی و تجهیزات Cisco شبکه",
+      "icon": "switch",
+      "color": "violet",
+      "items": [
+        { "name": "Cisco Catalyst WS-C3850-48P", "vendor": "Cisco Systems", "role": "Core PoE Switch (Gi1/0/48)", "ip": "L2 CDP", "mac": "00:56:2B:**:85:B0", "port": "ether2", "status": "l2", "latency_ms": null, "note": "IOS 16.12.12 — شناسایی‌شده از طریق CDP" },
+        { "name": "تجهیز Cisco شبکه (.80)", "vendor": "Cisco Systems", "role": "تجهیز شبکه / کنترلر", "ip": "192.168.100.80", "mac": "00:12:43:**:B3:AD", "port": "ether2", "status": "online", "latency_ms": 0.8 }
+      ]
+    },
+    {
+      "id": "cameras",
+      "title": "دوربین‌های مداربسته IP",
+      "description": "تمام دوربین‌های شناسایی‌شده روی سوئیچ ether2",
+      "icon": "camera",
+      "color": "amber",
+      "items": [
+        { "name": "دوربین IP #01", "vendor": "OEM / Fullhan IP Cam", "role": "دوربین مداربسته", "ip": "192.168.100.81", "mac": "F6:3A:80:**:76:52", "port": "ether2", "status": "online", "latency_ms": 0.37 },
+        { "name": "دوربین IP #02", "vendor": "OEM / Fullhan IP Cam", "role": "دوربین مداربسته", "ip": "192.168.100.82", "mac": "F6:3A:80:**:A0:4B", "port": "ether2", "status": "online", "latency_ms": 0.49 },
+        { "name": "دوربین IP #03", "vendor": "OEM / Fullhan IP Cam", "role": "دوربین مداربسته", "ip": "192.168.100.83", "mac": "F6:3A:80:**:74:A1", "port": "ether2", "status": "online", "latency_ms": 0.40 },
+        { "name": "دوربین IP #04", "vendor": "OEM / Fullhan IP Cam", "role": "دوربین مداربسته", "ip": "192.168.100.84", "mac": "F6:3A:80:**:76:88", "port": "ether2", "status": "online", "latency_ms": 0.37 },
+        { "name": "دوربین IP #05", "vendor": "OEM HD IP Cam", "role": "دوربین مداربسته", "ip": "192.168.100.85", "mac": "F6:A2:00:**:8A:02", "port": "ether2", "status": "online", "latency_ms": 0.37 },
+        { "name": "دوربین IP #06", "vendor": "OEM / Fullhan IP Cam", "role": "دوربین مداربسته", "ip": "192.168.100.101", "mac": "F6:3A:80:**:76:90", "port": "ether2", "status": "online", "latency_ms": 0.52 },
+        { "name": "دوربین IP #07", "vendor": "OEM / Fullhan IP Cam", "role": "دوربین مداربسته", "ip": "192.168.100.104", "mac": "F6:3A:80:**:76:DA", "port": "ether2", "status": "online", "latency_ms": 0.33 },
+        { "name": "دوربین IP #08", "vendor": "OEM / Fullhan IP Cam", "role": "دوربین مداربسته", "ip": "192.168.100.122", "mac": "F6:3A:80:**:9E:A2", "port": "ether2", "status": "online", "latency_ms": 0.42 },
+        { "name": "دوربین IP #09", "vendor": "OEM / Fullhan IP Cam", "role": "دوربین مداربسته", "ip": "L2 فقط", "mac": "F6:3A:80:**:9F:5C", "port": "ether2", "status": "l2", "latency_ms": null, "note": "فعال در جدول Bridge روتر (بدون ARP در روتر)" },
+        { "name": "دوربین IP #10", "vendor": "OEM / Fullhan IP Cam", "role": "دوربین مداربسته", "ip": "L2 فقط", "mac": "F6:3A:80:**:9F:D2", "port": "ether2", "status": "l2", "latency_ms": null, "note": "فعال در جدول Bridge روتر (بدون ARP در روتر)" },
+        { "name": "دوربین IP #11", "vendor": "OEM / Fullhan IP Cam", "role": "دوربین مداربسته", "ip": "L2 فقط", "mac": "F6:3A:80:**:A0:40", "port": "ether2", "status": "l2", "latency_ms": null, "note": "فعال در جدول Bridge روتر (بدون ARP در روتر)" },
+        { "name": "دوربین IP #12", "vendor": "OEM / Fullhan IP Cam", "role": "دوربین مداربسته", "ip": "L2 فقط", "mac": "F6:3A:80:**:A0:BB", "port": "ether2", "status": "l2", "latency_ms": null, "note": "فعال در جدول Bridge روتر (بدون ARP در روتر)" },
+        { "name": "دوربین IP #13", "vendor": "OEM / Fullhan IP Cam", "role": "دوربین مداربسته", "ip": "L2 فقط", "mac": "F6:3A:80:**:A0:C8", "port": "ether2", "status": "l2", "latency_ms": null, "note": "فعال در جدول Bridge روتر (بدون ARP در روتر)" },
+        { "name": "دوربین IP #14", "vendor": "OEM / Fullhan IP Cam", "role": "دوربین مداربسته", "ip": "L2 فقط", "mac": "F6:3A:80:**:76:84", "port": "ether2", "status": "l2", "latency_ms": null, "note": "فعال در جدول Bridge روتر (بدون ARP در روتر)" },
+        { "name": "دوربین / ماژول IP #15", "vendor": "Shenzhen Vatilon Electronics", "role": "دوربین / برد تصویر IP", "ip": "L2 فقط", "mac": "E8:B7:23:**:06:D7", "port": "ether2", "status": "l2", "latency_ms": null, "note": "فعال در جدول Bridge روتر" }
+      ]
+    },
+    {
+      "id": "nvr",
+      "title": "دستگاه ضبط تصویر (NVR)",
+      "description": "سیستم ذخیره‌سازی و ضبط دوربین‌های مداربسته",
+      "icon": "nvr",
+      "color": "rose",
+      "items": [
+        { "name": "Dahua NVR / DVR", "vendor": "Zhejiang Dahua Technology", "role": "ضبط تصویر مرکزی", "ip": "L2 فقط", "mac": "F4:B1:C2:**:B7:D6", "port": "ether2", "status": "l2", "latency_ms": null, "note": "ترافیک محلی روی سوئیچ ether2" }
+      ]
+    },
+    {
+      "id": "servers",
+      "title": "سرورها و سیستم‌های سیمی",
+      "description": "سرورهای مجازی و کامپیوترهای متصل با کابل",
+      "icon": "server",
+      "color": "",
+      "items": [
+        { "name": "سرور دشت (srvdasht)", "vendor": "VMware Virtual Machine", "role": "سرور داخلی شبکه", "ip": "192.168.100.185", "mac": "00:0C:29:**:AB:9B", "port": "ether3", "status": "online", "latency_ms": 0.38 },
+        { "name": "میزبان / سیستم ASUSTek", "vendor": "ASUSTek Computer", "role": "سیستم میزبان / ورک‌استیشن", "ip": "L2 فقط", "mac": "18:31:BF:**:B8:A6", "port": "ether3", "status": "l2", "latency_ms": null, "note": "متصل به پورت ether3 روتر" }
+      ]
+    },
+    {
+      "id": "wifi_clients",
+      "title": "کاربران وای‌فای فعال",
+      "description": "تعداد لحظه‌ای دستگاه‌های متصل به HR2 / HR2 5G",
+      "icon": "wifi",
+      "color": "emerald",
+      "items": [
+        { "name": "کاربر بی‌سیم 1", "vendor": "دستگاه متصل به HR2", "role": "کلاینت وای‌فای", "ip": "DHCP (محافظت‌شده)", "mac": "**:**:**:**:**:**", "port": "wifi2 / HR2", "status": "online", "latency_ms": null },
+        { "name": "کاربر بی‌سیم 2", "vendor": "دستگاه متصل به HR2", "role": "کلاینت وای‌فای", "ip": "DHCP (محافظت‌شده)", "mac": "**:**:**:**:**:**", "port": "wifi2 / HR2", "status": "online", "latency_ms": null },
+        { "name": "کاربر بی‌سیم 3", "vendor": "دستگاه متصل به HR2", "role": "کلاینت وای‌فای", "ip": "DHCP (محافظت‌شده)", "mac": "**:**:**:**:**:**", "port": "wifi2 / HR2", "status": "online", "latency_ms": null }
+      ]
+    },
+    {
+      "id": "services",
+      "title": "سرویس‌های شبکه",
+      "description": "وضعیت سرویس‌های داخلی روتر و پایش بیرونی",
+      "icon": "services",
+      "color": "violet",
+      "items": [
+        { "key": "dns", "name": "سرویس DNS کش روتر", "vendor": "MikroTik Resolver", "role": "UDP/TCP 53", "ip": "192.168.100.1:53", "mac": "—", "port": "internal", "status": "online", "latency_ms": null, "note": "Upstream: 1.1.1.1, 8.8.8.8" },
+        { "key": "dhcp", "name": "سرویس DHCP Server (dhcp1)", "vendor": "MikroTik DHCP", "role": "UDP 67/68", "ip": "192.168.100.50-190", "mac": "—", "port": "bridgeLocal", "status": "online", "latency_ms": null },
+        { "key": "nat", "name": "سرویس NAT / Masquerade", "vendor": "RouterOS Firewall", "role": "خروجی اینترنت LAN", "ip": "WAN (ether1)", "mac": "—", "port": "ether1", "status": "online", "latency_ms": null },
+        { "key": "wifi2", "name": "شبکه وای‌فای 2.4GHz (HR2)", "vendor": "MikroTik Wi-Fi 6", "role": "SSID: HR2", "ip": "Channel 2", "mac": "38:32:7A:**:BB:B7", "port": "wifi2", "status": "online", "latency_ms": null },
+        { "key": "wifi1", "name": "شبکه وای‌فای 5GHz (HR2 5G)", "vendor": "MikroTik Wi-Fi 6", "role": "SSID: HR2 5G", "ip": "Channel 100", "mac": "38:32:7A:**:BB:B6", "port": "wifi1", "status": "online", "latency_ms": null },
+        { "key": "webfig", "name": "پنل وب WebFig (HTTP)", "vendor": "RouterOS Service", "role": "TCP 80", "ip": "192.168.100.1:80", "mac": "—", "port": "internal", "status": "online", "latency_ms": null },
+        { "key": "winbox", "name": "سرویس مدیریت WinBox", "vendor": "RouterOS Service", "role": "TCP 8291", "ip": "192.168.100.1:8291", "mac": "—", "port": "internal", "status": "online", "latency_ms": null },
+        { "key": "ntp", "name": "همگام‌سازی ساعت (NTP)", "vendor": "RouterOS Clock", "role": "Asia/Tehran (+03:30)", "ip": "system clock", "mac": "—", "port": "internal", "status": "online", "latency_ms": null }
+      ]
+    }
+  ]
+}

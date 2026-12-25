@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مانیتورینگ شبکه هنر رنگی | monitor.shoottshoot.com</title>
+  <meta name="description" content="داشبورد عمومی رصد لحظه‌ای تجهیزات، دوربین‌ها، سرورها و سرویس‌های شبکه هنر رنگی">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230ea5e9'/%3E%3Cpath d='M14 34h10l5-12 7 22 6-10h8' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12h4l3-7 4 14 3-7h6"/>
+          </svg>
+        </div>
+        <div>
+          <h1>مانیتورینگ شبکه هنر رنگی</h1>
+          <p class="subtitle">monitor.shoottshoot.com &bull; پایش زنده تجهیزات و اینترنت</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div id="overall-badge" class="status-pill status-pending">
+          <span class="dot"></span>
+          <span id="overall-label">در حال دریافت وضعیت...</span>
+        </div>
+        <button id="refresh-btn" class="btn-icon" type="button" title="به‌روزرسانی دستی" aria-label="به‌روزرسانی دستی">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+            <polyline points="21 3 21 9 15 9"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section id="alert-banner" class="alert-banner hidden" role="alert">
+      <div class="alert-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </div>
+      <div>
+        <strong id="alert-title">هشدار قطعی اینترنت</strong>
+        <p id="alert-desc"></p>
+      </div>
+    </section>
+
+    <section class="summary-strip">
+      <div class="meta-card">
+        <span class="meta-label">آخرین Heartbeat روتر</span>
+        <strong id="meta-last-hb">—</strong>
+        <small id="meta-hb-age">در حال محاسبه...</small>
+      </div>
+      <div class="meta-card">
+        <span class="meta-label">آپتایم روتر اصلی</span>
+        <strong id="meta-uptime">—</strong>
+        <small id="meta-router-model">MikroTik hAP ax³</small>
+      </div>
+      <div class="meta-card">
+        <span class="meta-label">منابع روتر</span>
+        <strong id="meta-cpu">CPU: —</strong>
+        <small id="meta-ram">RAM: —</small>
+      </div>
+      <div class="meta-card">
+        <span class="meta-label">پایش بیرونی و هشدار</span>
+        <strong id="meta-ext-state">فعال (هر ۵ دقیقه)</strong>
+        <small id="meta-alert-target">ایمیل هشدار: soh***@gmail.com</small>
+      </div>
+    </section>
+
+    <section class="section-header">
+      <div>
+        <h2>شمارنده تجهیزات و سرویس‌ها</h2>
+        <p>برای مشاهده لیست کامل و جزئیات هر گروه، روی کارت آن کلیک کنید.</p>
+      </div>
+      <div class="auto-refresh">
+        <span>به‌روزرسانی خودکار: هر ۶۰ ثانیه</span>
+        <span id="countdown-chip" class="chip">60s</span>
+      </div>
+    </section>
+
+    <section id="counters-grid" class="counters-grid" aria-live="polite">
+      <!-- Populated dynamically by app.js -->
+    </section>
+
+    <section class="panels-row">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>سلامت پیوندهای کلیدی (WAN / DNS)</h3>
+          <span id="wan-chip" class="chip">—</span>
+        </div>
+        <div id="wan-checks" class="checks-list"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>تاریخچه رخدادها و قطعی‌ها</h3>
+          <span id="incidents-count" class="chip">0 رخداد</span>
+        </div>
+        <div id="incidents-list" class="incidents-list">
+          <div class="empty-state">هنوز رخداد قطعی یا بازیابی ثبت نشده است.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>میزبانی داشبورد: GitHub Pages &bull; پایش بیرونی و اعلان: Cloudflare Workers Cron</span>
+      <span id="footer-updated">آخرین بارگذاری: —</span>
+    </div>
+  </footer>
+
+  <!-- Slide-over Details Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="detail-drawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <div class="drawer-title-wrap">
+        <div id="drawer-icon" class="drawer-icon"></div>
+        <div>
+          <h2 id="drawer-title">جزئیات گروه</h2>
+          <p id="drawer-subtitle" class="drawer-subtitle"></p>
+        </div>
+      </div>
+      <button id="drawer-close" class="btn-icon" type="button" aria-label="بستن">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-controls">
+      <input id="drawer-search" type="search" placeholder="جستجو بر اساس نام، IP، برند یا پورت..." autocomplete="off">
+      <div id="drawer-filters" class="filter-pills">
+        <button data-filter="all" class="pill active" type="button">همه</button>
+        <button data-filter="online" class="pill" type="button">آنلاین</button>
+        <button data-filter="offline" class="pill" type="button">آفلاین</button>
+        <button data-filter="l2" class="pill" type="button">لایه ۲ (L2)</button>
+      </div>
+    </div>
+
+    <div id="drawer-stats" class="drawer-stats"></div>
+    <div id="drawer-list" class="drawer-list"></div>
+  </aside>
+
+  <script src="./app.js"></script>
+</body>
+</html>
